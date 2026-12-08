@@ -3,7 +3,7 @@
 A machine learning QSAR (Quantitative Structure-Activity Relationship) screening pipeline designed to identify potential aldose reductase inhibitors from *Tinospora cordifolia* (Gurjo) phytochemicals for diabetic retinopathy research.
 
 ## Pipeline Overview
-1. **Data Curation & Binarization:** Cleans, deduplicates, and standardizes SMILES strings from `BioActivityAR.csv` (793 compounds), categorizing compounds into Actives ($\text{pIC}_{50} \ge 6.0$) and Inactives ($\text{pIC}_{50} \le 5.0$).
+1. **Data Curation & Binarization:** Cleans, deduplicates, and standardizes SMILES strings from `BioActivityAR.csv` (793 compounds), categorizing compounds into Actives (pIC<sub>50</sub> ≥ 6.0) and Inactives (pIC<sub>50</sub> ≤ 5.0).
 2. **Molecular Featurization:** Generates 1024-bit Morgan fingerprints (radius 2) using RDKit.
 3. **Scaffold Splitting:** Applies an 80/20 Bemis-Murcko scaffold split to prevent structural data leakage between training and holdout test sets.
 4. **Model Benchmarking & Ensemble:** Tunes and evaluates Random Forest, XGBoost, and SVC classifiers via 5-fold stratified cross-validation (optimizing for MCC, ROC-AUC, and PR-AUC), alongside a soft-voting consensus ensemble.
